@@ -19,14 +19,31 @@
     user-select:none;
     transition:background .3s ease;
   }
-  /* ===== 切换栏（液态玻璃） ===== */
+  /* ===== 顶部整条液态玻璃 ===== */
   header{
     flex:none;
-    padding:calc(9px + env(safe-area-inset-top)) 14px 9px;
-    display:flex;
-    justify-content:center;
     position:relative;
     z-index:10;
+    padding:calc(9px + env(safe-area-inset-top)) 14px 10px;
+    display:flex;
+    justify-content:center;
+    background:linear-gradient(180deg,
+      rgba(255,255,255,.55) 0%,
+      rgba(255,255,255,.34) 100%);
+    backdrop-filter:blur(18px) saturate(180%);
+    -webkit-backdrop-filter:blur(18px) saturate(180%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.72),
+      inset 0 -1px 0 rgba(255,255,255,.22);
+  }
+  /* 整条斜向镜面高光 */
+  header::before{
+    content:"";
+    position:absolute;inset:0;
+    pointer-events:none;
+    background:
+      linear-gradient(138deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,.1) 22%, rgba(255,255,255,0) 45%),
+      radial-gradient(160% 90% at 50% -20%, rgba(255,255,255,.35), rgba(255,255,255,0) 60%);
   }
   .tabs{
     position:relative;
@@ -34,30 +51,25 @@
     gap:4px;
     padding:4px;
     border-radius:16px;
-    background:linear-gradient(168deg,
-      rgba(255,255,255,.78) 0%,
-      rgba(255,255,255,.52) 38%,
-      rgba(255,255,255,.42) 70%,
-      rgba(255,255,255,.62) 100%);
+    background:rgba(255,255,255,.22);
     box-shadow:
-      0 8px 22px rgba(150,120,90,.18),
-      0 1px 3px rgba(150,120,90,.12),
-      inset 0 1px 0 rgba(255,255,255,.95),
-      inset 0 -1px 0 rgba(255,255,255,.5),
-      inset 0 0 0 1px rgba(255,255,255,.6);
-    backdrop-filter:blur(16px) saturate(180%);
-    -webkit-backdrop-filter:blur(16px) saturate(180%);
+      inset 0 1px 0 rgba(255,255,255,.5),
+      inset 0 0 0 1px rgba(255,255,255,.3);
     transition:background .3s ease, box-shadow .3s ease;
   }
-  /* 镜面高光：左上角一道斜光 + 底部反光 */
+  /* 内圈高光 */
   .tabs::after{
     content:"";
     position:absolute;inset:0;
     border-radius:inherit;
     pointer-events:none;
     background:
-      linear-gradient(138deg, rgba(255,255,255,.72) 0%, rgba(255,255,255,.16) 26%, rgba(255,255,255,0) 48%),
-      radial-gradient(120% 60% at 50% 108%, rgba(255,255,255,.45), rgba(255,255,255,0) 60%);
+      linear-gradient(138deg, rgba(255,255,255,.4) 0%, rgba(255,255,255,.06) 26%, rgba(255,255,255,0) 48%);
+  }
+  /* 不支持 backdrop-filter 时退成实色，避免黑块/发虚 */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+    header{ background:rgba(255,255,255,.85) }
+    .tabs{ background:rgba(255,255,255,.4) }
   }
   /* 会滑动的选中块 */
   /* 液态玻璃选中块 */
@@ -108,23 +120,28 @@
 
   /* 切到深色游戏时整页变暗，切换栏同步换成深色液态玻璃 */
   body.dark{background:#0d1117}
-  body.dark .tabs{
-    background:linear-gradient(168deg,
-      rgba(255,255,255,.18) 0%,
-      rgba(255,255,255,.08) 40%,
-      rgba(255,255,255,.06) 72%,
-      rgba(255,255,255,.14) 100%);
+  body.dark header{
+    background:linear-gradient(180deg,
+      rgba(255,255,255,.12) 0%,
+      rgba(255,255,255,.06) 100%);
     box-shadow:
-      0 10px 26px rgba(0,0,0,.55),
-      0 1px 3px rgba(0,0,0,.4),
-      inset 0 1px 0 rgba(255,255,255,.30),
-      inset 0 -1px 0 rgba(255,255,255,.10),
-      inset 0 0 0 1px rgba(255,255,255,.14);
+      inset 0 1px 0 rgba(255,255,255,.2),
+      inset 0 -1px 0 rgba(255,255,255,.07);
+  }
+  body.dark header::before{
+    background:
+      linear-gradient(138deg, rgba(255,255,255,.2) 0%, rgba(255,255,255,.05) 22%, rgba(255,255,255,0) 45%),
+      radial-gradient(160% 90% at 50% -20%, rgba(255,255,255,.14), rgba(255,255,255,0) 60%);
+  }
+  body.dark .tabs{
+    background:rgba(255,255,255,.1);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.18),
+      inset 0 0 0 1px rgba(255,255,255,.12);
   }
   body.dark .tabs::after{
     background:
-      linear-gradient(138deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.06) 26%, rgba(255,255,255,0) 48%),
-      radial-gradient(120% 60% at 50% 108%, rgba(255,255,255,.16), rgba(255,255,255,0) 60%);
+      linear-gradient(138deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.03) 26%, rgba(255,255,255,0) 48%);
   }
   body.dark .pill{
     background:linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.16));
@@ -135,6 +152,10 @@
   }
   body.dark .tab{color:#9aa4b2}
   body.dark .tab.on{color:#ffffff}
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+    body.dark header{ background:rgba(20,26,34,.9) }
+    body.dark .tabs{ background:rgba(255,255,255,.12) }
+  }
 </style>
 </head>
 <body>
