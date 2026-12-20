@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#f7ecdf">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="贪吃蛇、2048、解压点击器，一个页面随手切换">
 <title>小游乐场 · 三个小游戏</title>
 <style>
@@ -18,6 +18,17 @@
     -webkit-font-smoothing:antialiased;
     user-select:none;
     transition:background .3s ease;
+  }
+  /* 顶部白色渐隐：和上级白色工具栏自然衔接，去掉那一道硬横切 */
+  body::before{
+    content:"";
+    position:fixed;top:0;left:0;right:0;height:76px;
+    z-index:9;pointer-events:none;
+    background:linear-gradient(180deg,#ffffff 0%,rgba(255,255,255,.82) 34%,rgba(255,255,255,.38) 66%,rgba(255,255,255,0) 100%);
+  }
+  body.dark::before{
+    height:28px;
+    background:linear-gradient(180deg,#ffffff 0%,rgba(255,255,255,.62) 38%,rgba(255,255,255,.2) 70%,rgba(255,255,255,0) 100%);
   }
 
   /* ===== 切换栏 ===== */
