@@ -19,16 +19,16 @@
     user-select:none;
     transition:background .3s ease;
   }
-  /* 顶部白色渐隐：和上级白色工具栏自然衔接，去掉那一道硬横切 */
+  /* 顶部白色带：和上级白色工具栏连成一体，下方再柔和过渡到页面底色 */
   body::before{
     content:"";
-    position:fixed;top:0;left:0;right:0;height:76px;
+    position:fixed;top:0;left:0;right:0;height:150px;
     z-index:9;pointer-events:none;
-    background:linear-gradient(180deg,#ffffff 0%,rgba(255,255,255,.82) 34%,rgba(255,255,255,.38) 66%,rgba(255,255,255,0) 100%);
-  }
-  body.dark::before{
-    height:28px;
-    background:linear-gradient(180deg,#ffffff 0%,rgba(255,255,255,.62) 38%,rgba(255,255,255,.2) 70%,rgba(255,255,255,0) 100%);
+    background:linear-gradient(180deg,
+      #ffffff 0,#ffffff 86px,
+      rgba(255,255,255,.72) 104px,
+      rgba(255,255,255,.32) 126px,
+      rgba(255,255,255,0) 150px);
   }
 
   /* ===== 切换栏 ===== */
@@ -109,16 +109,15 @@
   iframe.on{opacity:1;transform:none;pointer-events:auto}
   iframe.gone{display:none}
 
-  /* 切到深色游戏时外壳跟随，避免顶部割裂 */
+  /* 切到深色游戏时页面变暗，但顶部白带与切换栏保持浅色，和工具栏连成一体 */
   body.dark{background:#0d1117}
   body.dark .tabs{
-    background:rgba(255,255,255,.07);
-    box-shadow:0 2px 10px rgba(0,0,0,.42);
+    background:rgba(255,255,255,.72);
+    box-shadow:0 2px 10px rgba(120,100,80,.16);
   }
-  body.dark .tabs::before{box-shadow:0 0 0 1px rgba(255,255,255,.14) inset}
-  body.dark .pill{background:rgba(255,255,255,.14);box-shadow:0 2px 7px rgba(0,0,0,.35)}
-  body.dark .tab{color:#7d8590}
-  body.dark .tab.on{color:#e6edf3}
+  body.dark .pill{background:#ffffff;box-shadow:0 2px 7px rgba(120,100,80,.22)}
+  body.dark .tab{color:#a8907a}
+  body.dark .tab.on{color:#5f4d3d}
   body.dark iframe{background:#0d1117}
 </style>
 </head>
