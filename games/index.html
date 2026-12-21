@@ -185,11 +185,19 @@
 
   keys.forEach(function (k) { frames[k] = document.getElementById('f-' + k); });
 
+  /* 内嵌版的 base64 还原成 HTML */
+  function decode(b64) {
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+
   /* 懒加载：切到某个游戏时才真正加载它 */
   function load(k) {
     var f = frames[k];
     if (f.getAttribute('src') || f.getAttribute('srcdoc')) return;
-    if (f.dataset.srcdoc) f.setAttribute('srcdoc', f.dataset.srcdoc);
+    if (f.dataset.srcdoc) f.setAttribute('srcdoc', decode(f.dataset.srcdoc));
     else f.setAttribute('src', f.dataset.src);
   }
 
