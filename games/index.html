@@ -165,16 +165,16 @@
 <header>
   <nav class="tabs" id="tabs">
     <span class="pill" id="pill"></span>
-    <button class="tab on" data-k="snake">贪吃蛇</button>
+    <button class="tab on" data-k="tap">解压点击器</button>
+    <button class="tab" data-k="snake">贪吃蛇</button>
     <button class="tab" data-k="g2048">2048</button>
-    <button class="tab" data-k="tap">解压点击器</button>
   </nav>
 </header>
 
 <main class="stage">
+  <iframe id="f-tap"    title="解压点击器" data-src="https://7720125dong.github.io/button/"></iframe>
   <iframe id="f-snake"  title="贪吃蛇" data-src="https://7720125dong.github.io/snake/"></iframe>
   <iframe id="f-g2048"  title="2048" data-src="https://7720125dong.github.io/2048/"></iframe>
-  <iframe id="f-tap"    title="解压点击器" data-src="https://7720125dong.github.io/button/"></iframe>
 </main>
 
 <script>
@@ -216,7 +216,7 @@
   }
 
   function show(k, push) {
-    if (keys.indexOf(k) < 0) k = 'snake';
+    if (keys.indexOf(k) < 0) k = 'tap';
 
     keys.forEach(function (x) {
       var f = frames[x];
@@ -262,7 +262,7 @@
 
   window.addEventListener('resize', function () { movePill(false); });
 
-  show(location.hash.slice(1) || 'snake', false);
+  show(location.hash.slice(1) || 'tap', false);
   movePill(false);
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () { movePill(false); });
