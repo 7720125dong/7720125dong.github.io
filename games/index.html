@@ -69,28 +69,60 @@
   body.dark .homeBtn{background:rgba(255,255,255,.14);color:#eaeef4;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
   .homeBtn:active{transform:translateY(-50%) scale(.92)}
 
-  /* ===== 首页卡片 ===== */
-  #home{display:none;position:absolute;inset:0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));
-    flex-direction:column;align-items:center;gap:12px;overflow-y:auto}
+  /* ===== 首页 ===== */
+  #home{display:none;position:absolute;inset:0;padding:calc(34px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));
+    flex-direction:column;align-items:center;gap:11px;overflow-y:auto;overflow-x:hidden;
+    background:
+      radial-gradient(70% 42% at 12% -6%, rgba(255,214,150,.55), rgba(255,214,150,0) 70%),
+      radial-gradient(62% 40% at 92% 4%, rgba(255,178,168,.42), rgba(255,178,168,0) 72%),
+      radial-gradient(90% 55% at 50% 108%, rgba(255,226,190,.55), rgba(255,226,190,0) 70%);
+  }
   body.home #home{display:flex}
   body.home iframe{opacity:0 !important;pointer-events:none !important}
-  .home-title{width:100%;max-width:520px;font-size:11px;font-weight:700;letter-spacing:2.2px;color:#bda78f;margin:2px 0 4px 4px}
+  .hero{width:100%;max-width:520px;text-align:center;margin:auto 0 22px}
+  .hero-kicker{font-size:10.5px;font-weight:800;letter-spacing:3px;color:#c9ab8c;margin-bottom:12px}
+  .hero-title{
+    font-size:clamp(28px,8.6vw,40px);
+    font-weight:900;
+    letter-spacing:1px;
+    line-height:1.18;
+    background:linear-gradient(168deg,#ffcf8a 0%,#f6a44b 34%,#e8792a 72%,#d9611c 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 4px 12px rgba(226,130,50,.22));
+  }
+  .hero-sub{font-size:12px;color:#a8907a;letter-spacing:.6px;margin-top:11px}
+  .hero-rule{width:38px;height:3px;border-radius:2px;margin:14px auto 0;
+    background:linear-gradient(90deg,#ffcf94,#f2903f)}
+  .home-title{width:100%;max-width:520px;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:2.6px;
+    color:#cbb096;margin:2px 0 8px}
   .hcard{
     display:flex;align-items:center;gap:14px;width:100%;max-width:520px;
-    padding:17px 16px;border:0;border-radius:20px;text-align:left;
+    padding:15px 16px;border:0;border-radius:22px;text-align:left;
     font-family:inherit;cursor:pointer;
-    background:rgba(255,255,255,.76);
-    box-shadow:0 8px 22px rgba(172,140,108,.16),inset 0 1px 0 rgba(255,255,255,.92);
-    transition:transform .12s ease, box-shadow .2s ease;
+    background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.72));
+    box-shadow:
+      0 10px 26px rgba(178,138,98,.15),
+      0 2px 5px rgba(178,138,98,.08),
+      inset 0 1px 0 rgba(255,255,255,.95),
+      inset 0 -1px 0 rgba(190,160,130,.12);
+    transition:transform .14s ease, box-shadow .22s ease;
   }
-  .hcard:active{transform:scale(.975);box-shadow:0 4px 12px rgba(172,140,108,.18)}
-  .h-ico{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;
-    background:linear-gradient(180deg,#fff7ea,#ffe7cb);box-shadow:inset 0 1px 0 rgba(255,255,255,.95)}
+  @media (hover:hover){
+    .hcard:hover{transform:translateY(-2px);
+      box-shadow:0 16px 32px rgba(178,138,98,.2),0 3px 8px rgba(178,138,98,.1),inset 0 1px 0 rgba(255,255,255,.95)}
+  }
+  .hcard:active{transform:scale(.977);box-shadow:0 5px 14px rgba(178,138,98,.18)}
+  .h-ico{flex:none;width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:22px;
+    background:linear-gradient(160deg,#fff8ec,#ffe4c2);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 3px 9px rgba(220,170,120,.18)}
   .h-mid{flex:1;min-width:0;display:block}
-  .h-name{display:block;font-size:15.5px;font-weight:800;color:#5d4b3b;letter-spacing:.4px}
-  .h-desc{display:block;font-size:11.5px;color:#a8907a;margin-top:4px}
-  .h-arrow{flex:none;color:#cbb6a0;font-size:16px;line-height:1}
-  .home-foot{width:100%;max-width:520px;text-align:center;font-size:11px;color:#c2ae99;margin-top:8px;line-height:1.7}
+  .h-name{display:block;font-size:16px;font-weight:800;color:#54443a;letter-spacing:.5px}
+  .h-desc{display:block;font-size:11.5px;color:#a28c78;margin-top:5px;line-height:1.4}
+  .h-arrow{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    color:#d9a374;font-size:13px;background:rgba(255,236,214,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+  .home-foot{width:100%;max-width:520px;text-align:center;font-size:11px;color:#c2ae99;margin:14px 0 auto;line-height:1.8}
+  body.home .b-logo,body.home .b-title,body.home .b-sub{display:none}
+  body.home header{display:none}
   .ico-tap i{width:21px;height:21px;border-radius:50%;display:block;
     background:radial-gradient(circle at 34% 28%,#ffffff 0%,#dfe5ef 42%,#a9b4c6 100%);
     box-shadow:0 1px 4px rgba(60,70,90,.28),inset 0 -1px 2px rgba(255,255,255,.7)}
@@ -232,7 +264,13 @@
 
 <main class="stage">
   <div class="home" id="home">
-    <div class="home-title">选择游戏</div>
+    <div class="hero">
+      <div class="hero-kicker">RELAX AND PLAY</div>
+      <div class="hero-title">解压放松小游戏</div>
+      <div class="hero-sub">三个小游戏，随手点开就能玩</div>
+      <div class="hero-rule"></div>
+    </div>
+    <div class="home-title">选一个模式</div>
     <button class="hcard" data-k="tap">
       <span class="h-ico ico-tap"><i></i></span>
       <span class="h-mid"><span class="h-name">解压点击器</span><span class="h-desc">一路点到飞起，还有老虎机抽奖</span></span>
