@@ -47,6 +47,50 @@
       linear-gradient(138deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.16) 22%, rgba(255,255,255,0) 45%),
       radial-gradient(160% 90% at 50% -20%, rgba(255,255,255,.42), rgba(255,255,255,0) 60%);
   }
+  /* ===== 首页 / 标签栏互斥 ===== */
+  .brandbar{display:none;align-items:center;gap:9px;height:32px}
+  body.home .brandbar{display:flex}
+  body.home .tabs{display:none}
+  body.home .homeBtn{display:none}
+  .b-logo{font-size:18px;line-height:1;flex:none}
+  .b-title{font-size:15px;font-weight:800;letter-spacing:.6px;color:#5f4d3d}
+  body.dark .b-title{color:#fff}
+  .b-sub{font-size:10.5px;color:#bda78f;letter-spacing:.3px}
+  .homeBtn{
+    position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    width:32px;height:32px;border-radius:11px;border:0;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;line-height:1;
+    background:rgba(255,255,255,.62);color:#6b5a49;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 8px rgba(150,120,90,.16);
+    transition:transform .12s ease;
+  }
+  body.dark .homeBtn{background:rgba(255,255,255,.14);color:#eaeef4;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+  .homeBtn:active{transform:translateY(-50%) scale(.92)}
+
+  /* ===== 首页卡片 ===== */
+  #home{display:none;position:absolute;inset:0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));
+    flex-direction:column;gap:12px;overflow-y:auto}
+  body.home #home{display:flex}
+  body.home iframe{opacity:0 !important;pointer-events:none !important}
+  .home-title{font-size:11px;font-weight:700;letter-spacing:2.2px;color:#bda78f;margin:2px 0 4px 4px}
+  .hcard{
+    display:flex;align-items:center;gap:14px;width:100%;
+    padding:17px 16px;border:0;border-radius:20px;text-align:left;
+    font-family:inherit;cursor:pointer;
+    background:rgba(255,255,255,.76);
+    box-shadow:0 8px 22px rgba(172,140,108,.16),inset 0 1px 0 rgba(255,255,255,.92);
+    transition:transform .12s ease, box-shadow .2s ease;
+  }
+  .hcard:active{transform:scale(.975);box-shadow:0 4px 12px rgba(172,140,108,.18)}
+  .h-ico{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;
+    background:linear-gradient(180deg,#fff7ea,#ffe7cb);box-shadow:inset 0 1px 0 rgba(255,255,255,.95)}
+  .h-mid{flex:1;min-width:0;display:block}
+  .h-name{display:block;font-size:15.5px;font-weight:800;color:#5d4b3b;letter-spacing:.4px}
+  .h-desc{display:block;font-size:11.5px;color:#a8907a;margin-top:4px}
+  .h-arrow{flex:none;color:#cbb6a0;font-size:16px;line-height:1}
+  .home-foot{text-align:center;font-size:11px;color:#c2ae99;margin-top:8px;line-height:1.7}
+
   .tabs{
     position:relative;
     display:flex;
@@ -163,15 +207,40 @@
 <body>
 
 <header>
+  <div class="brandbar">
+    <span class="b-logo">🎮</span>
+    <span class="b-title">小游乐场</span>
+    <span class="b-sub">三个小游戏</span>
+  </div>
   <nav class="tabs" id="tabs">
     <span class="pill" id="pill"></span>
-    <button class="tab on" data-k="tap">解压点击器</button>
+    <button class="tab" data-k="tap">解压点击器</button>
     <button class="tab" data-k="snake">贪吃蛇</button>
     <button class="tab" data-k="g2048">2048</button>
   </nav>
+  <button class="homeBtn" id="homeBtn" aria-label="返回首页">⌂</button>
 </header>
 
 <main class="stage">
+  <div class="home" id="home">
+    <div class="home-title">选择游戏</div>
+    <button class="hcard" data-k="tap">
+      <span class="h-ico">🔘</span>
+      <span class="h-mid"><span class="h-name">解压点击器</span><span class="h-desc">一路点到飞起，还有老虎机抽奖</span></span>
+      <span class="h-arrow">›</span>
+    </button>
+    <button class="hcard" data-k="snake">
+      <span class="h-ico">🐍</span>
+      <span class="h-mid"><span class="h-name">贪吃蛇</span><span class="h-desc">吃果子变长，撞墙就结束</span></span>
+      <span class="h-arrow">›</span>
+    </button>
+    <button class="hcard" data-k="g2048">
+      <span class="h-ico">🔢</span>
+      <span class="h-mid"><span class="h-name">2048</span><span class="h-desc">滑动合并，凑出 2048</span></span>
+      <span class="h-arrow">›</span>
+    </button>
+    <div class="home-foot">三个游戏各自记录成绩与积分<br>游戏里点左上角 ⌂ 回到这里</div>
+  </div>
   <iframe id="f-tap"    title="解压点击器" data-src="https://7720125dong.github.io/button/"></iframe>
   <iframe id="f-snake"  title="贪吃蛇" data-src="https://7720125dong.github.io/snake/"></iframe>
   <iframe id="f-g2048"  title="2048" data-src="https://7720125dong.github.io/2048/"></iframe>
@@ -216,13 +285,15 @@
   }
 
   function show(k, push) {
-    if (keys.indexOf(k) < 0) k = 'tap';
+    if (k !== 'home' && keys.indexOf(k) < 0) k = 'home';
+    var isHome = k === 'home';
+    document.body.classList.toggle('home', isHome);
 
     keys.forEach(function (x) {
       var f = frames[x];
       clearTimeout(hideTimers[x]);
 
-      if (x === k) {
+      if (!isHome && x === k) {
         f.classList.remove('gone');
         void f.offsetWidth;            // 先让布局生效，游戏才能量到正确尺寸
         f.classList.add('on');
@@ -233,7 +304,8 @@
         }
       } else {
         f.classList.remove('on');      // 淡出
-        hideTimers[x] = setTimeout(function () {
+        if (isHome) f.classList.add('gone');
+        else hideTimers[x] = setTimeout(function () {
           if (!f.classList.contains('on')) f.classList.add('gone');
         }, 340);
       }
@@ -243,17 +315,30 @@
     });
 
     movePill(true);
-    document.body.classList.toggle('dark', k === 'tap');
+    document.body.classList.toggle('dark', !isHome && k === 'tap');
 
-    if (push && location.hash.slice(1) !== k) {
-      try { history.replaceState(null, '', '#' + k); } catch (e) { location.hash = k; }
+    if (push) {
+      var want = isHome ? (location.pathname + location.search) : ('#' + k);
+      var now = isHome ? (location.pathname + location.search) : location.hash;
+      if (now !== want) {
+        try { history.replaceState(null, '', want); } catch (e) { if (!isHome) location.hash = k; }
+      }
     }
-    try { frames[k].focus(); } catch (e) {}
+    if (!isHome) { try { frames[k].focus(); } catch (e) {} }
   }
 
   document.getElementById('tabs').addEventListener('click', function (e) {
     var btn = e.target.closest('.tab');
     if (btn) show(btn.dataset.k, true);
+  });
+
+  document.getElementById('homeBtn').addEventListener('click', function () {
+    show('home', true);
+  });
+
+  document.getElementById('home').addEventListener('click', function (e) {
+    var card = e.target.closest('.hcard');
+    if (card) show(card.dataset.k, true);
   });
 
   window.addEventListener('hashchange', function () {
@@ -262,7 +347,7 @@
 
   window.addEventListener('resize', function () { movePill(false); });
 
-  show(location.hash.slice(1) || 'tap', false);
+  show(location.hash.slice(1) || 'home', false);
   movePill(false);
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () { movePill(false); });
