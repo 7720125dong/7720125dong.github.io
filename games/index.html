@@ -52,7 +52,8 @@
   body.home .brandbar{display:flex}
   body.home .tabs{display:none}
   body.home .homeBtn{display:none}
-  .b-logo{font-size:18px;line-height:1;flex:none}
+  .b-logo{flex:none;width:16px;height:16px;border-radius:5px;background:linear-gradient(135deg,#ffd79a,#f2903f);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 1px 3px rgba(200,140,80,.35)}
   .b-title{font-size:15px;font-weight:800;letter-spacing:.6px;color:#5f4d3d}
   body.dark .b-title{color:#fff}
   .b-sub{font-size:10.5px;color:#bda78f;letter-spacing:.3px}
@@ -70,12 +71,12 @@
 
   /* ===== 首页卡片 ===== */
   #home{display:none;position:absolute;inset:0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));
-    flex-direction:column;gap:12px;overflow-y:auto}
+    flex-direction:column;align-items:center;gap:12px;overflow-y:auto}
   body.home #home{display:flex}
   body.home iframe{opacity:0 !important;pointer-events:none !important}
-  .home-title{font-size:11px;font-weight:700;letter-spacing:2.2px;color:#bda78f;margin:2px 0 4px 4px}
+  .home-title{width:100%;max-width:520px;font-size:11px;font-weight:700;letter-spacing:2.2px;color:#bda78f;margin:2px 0 4px 4px}
   .hcard{
-    display:flex;align-items:center;gap:14px;width:100%;
+    display:flex;align-items:center;gap:14px;width:100%;max-width:520px;
     padding:17px 16px;border:0;border-radius:20px;text-align:left;
     font-family:inherit;cursor:pointer;
     background:rgba(255,255,255,.76);
@@ -89,7 +90,15 @@
   .h-name{display:block;font-size:15.5px;font-weight:800;color:#5d4b3b;letter-spacing:.4px}
   .h-desc{display:block;font-size:11.5px;color:#a8907a;margin-top:4px}
   .h-arrow{flex:none;color:#cbb6a0;font-size:16px;line-height:1}
-  .home-foot{text-align:center;font-size:11px;color:#c2ae99;margin-top:8px;line-height:1.7}
+  .home-foot{width:100%;max-width:520px;text-align:center;font-size:11px;color:#c2ae99;margin-top:8px;line-height:1.7}
+  .ico-tap i{width:21px;height:21px;border-radius:50%;display:block;
+    background:radial-gradient(circle at 34% 28%,#ffffff 0%,#dfe5ef 42%,#a9b4c6 100%);
+    box-shadow:0 1px 4px rgba(60,70,90,.28),inset 0 -1px 2px rgba(255,255,255,.7)}
+  .ico-snake{gap:2px}
+  .ico-snake i{width:9px;height:9px;border-radius:2.5px;display:block;background:#f2903f}
+  .ico-snake i:nth-child(2){background:#f8b878}
+  .ico-snake i:nth-child(3){background:#e06a2b}
+  .ico-g2048{font-size:16px;font-weight:900;color:#e8843c;letter-spacing:.5px}
 
   .tabs{
     position:relative;
@@ -208,7 +217,7 @@
 
 <header>
   <div class="brandbar">
-    <span class="b-logo">🎮</span>
+    <span class="b-logo"></span>
     <span class="b-title">小游乐场</span>
     <span class="b-sub">三个小游戏</span>
   </div>
@@ -225,17 +234,17 @@
   <div class="home" id="home">
     <div class="home-title">选择游戏</div>
     <button class="hcard" data-k="tap">
-      <span class="h-ico">🔘</span>
+      <span class="h-ico ico-tap"><i></i></span>
       <span class="h-mid"><span class="h-name">解压点击器</span><span class="h-desc">一路点到飞起，还有老虎机抽奖</span></span>
       <span class="h-arrow">›</span>
     </button>
     <button class="hcard" data-k="snake">
-      <span class="h-ico">🐍</span>
+      <span class="h-ico ico-snake"><i></i><i></i><i></i></span>
       <span class="h-mid"><span class="h-name">贪吃蛇</span><span class="h-desc">吃果子变长，撞墙就结束</span></span>
       <span class="h-arrow">›</span>
     </button>
     <button class="hcard" data-k="g2048">
-      <span class="h-ico">🔢</span>
+      <span class="h-ico ico-g2048">2</span>
       <span class="h-mid"><span class="h-name">2048</span><span class="h-desc">滑动合并，凑出 2048</span></span>
       <span class="h-arrow">›</span>
     </button>
