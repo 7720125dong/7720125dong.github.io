@@ -122,6 +122,54 @@
   .h-arrow{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
     color:#d9a374;font-size:13px;background:rgba(255,236,214,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
   .home-foot{width:100%;max-width:520px;text-align:center;font-size:11px;color:#c2ae99;margin:14px 0 auto;line-height:1.8}
+  /* ===== 更新公告 ===== */
+  .news-btn{
+    margin:6px auto 0;padding:9px 18px;border:0;border-radius:14px;cursor:pointer;
+    font-family:inherit;font-size:12px;font-weight:800;color:#8a6a4a;
+    background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.75));
+    box-shadow:0 6px 16px rgba(178,138,98,.16),inset 0 1px 0 rgba(255,255,255,.95);
+    display:flex;align-items:center;gap:7px;transition:transform .12s ease;
+  }
+  .news-btn:active{transform:scale(.96)}
+  .news-btn b{font-weight:900}
+  .news-btn .dot{width:7px;height:7px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 7px rgba(255,90,90,.9);display:none}
+  .news-btn.unread .dot{display:block}
+  body.dark .news-btn{color:#e8e2d8;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.08));
+    box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.25)}
+  .news{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(40,30,20,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+  .news.show{opacity:1;visibility:visible}
+  .news-card{width:100%;max-width:520px;max-height:84vh;display:flex;flex-direction:column;
+    background:linear-gradient(180deg,#fffdf9,#fdf3e6);border-radius:24px 24px 0 0;
+    padding:16px 16px calc(14px + env(safe-area-inset-bottom));
+    box-shadow:0 -18px 40px rgba(90,60,30,.28);transform:translateY(16px);
+    transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+  .news.show .news-card{transform:none}
+  body.dark .news-card{background:linear-gradient(180deg,#151b24,#0f141b)}
+  .news-head{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 10px}
+  .news-head b{font-size:15px;color:#54443a;letter-spacing:.5px}
+  body.dark .news-head b{color:#fff}
+  .news-head span{font-size:10.5px;color:#b39c85;font-weight:700}
+  .news-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:2px}
+  .ng{background:rgba(255,255,255,.74);border-radius:16px;padding:11px 13px;margin-bottom:9px;
+    box-shadow:inset 0 0 0 1px rgba(220,195,165,.5)}
+  body.dark .ng{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+  .ng-h{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:#54443a;margin-bottom:7px}
+  body.dark .ng-h{color:#fff}
+  .ng-h em{font-style:normal;font-size:9.5px;font-weight:800;color:#b4762f;background:rgba(255,196,120,.28);
+    padding:1.5px 6px;border-radius:7px}
+  .ng-h .ng-date{margin-left:auto;font-size:10px;color:#bda78f;font-weight:600}
+  .ng-h .ng-ico{width:20px;height:20px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,#fff8ec,#ffe4c2);font-size:11px}
+  body.dark .ng-h .ng-ico{background:rgba(255,255,255,.1)}
+  .ng ul{margin:0;padding-left:15px}
+  .ng li{font-size:11.5px;line-height:1.85;color:#7a6350}
+  body.dark .ng li{color:#c9d2e0}
+  .news-close{margin-top:10px;padding:12px;border:0;border-radius:14px;cursor:pointer;font-family:inherit;
+    font-size:13.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#ffb457,#f2903f);
+    box-shadow:0 8px 18px rgba(230,140,60,.3)}
+  .news-close:active{transform:scale(.98)}
   body.home .b-logo,body.home .b-title,body.home .b-sub{display:none}
   body.home header{display:none}
   .ico-tap i{width:21px;height:21px;border-radius:50%;display:block;
@@ -288,11 +336,72 @@
       <span class="h-arrow">›</span>
     </button>
     <div class="home-foot">三个游戏各自记录成绩与积分<br>游戏里点左上角 ⌂ 回到这里</div>
+    <button class="news-btn" id="newsBtn"><span class="dot"></span>📢 更新公告 · 共 <b id="newsNum">0</b> 条</button>
   </div>
   <iframe id="f-tap"    title="解压点击器" data-src="https://7720125dong.github.io/button/"></iframe>
   <iframe id="f-snake"  title="贪吃蛇" data-src="https://7720125dong.github.io/snake/"></iframe>
   <iframe id="f-g2048"  title="2048" data-src="https://7720125dong.github.io/2048/"></iframe>
 </main>
+
+<div class="news" id="news">
+  <div class="news-card">
+    <div class="news-head"><b>📢 更新公告</b><span id="newsMeta">全部游戏 · 新的在上</span></div>
+    <div class="news-body" id="newsBody">
+      <div class="ng">
+        <div class="ng-h"><span class="ng-ico">🔘</span>解压点击器<em>V3.1</em><span class="ng-date">12-23</span></div>
+        <ul>
+          <li>☁️ 云存档账号：昵称 + 口令，换手机也能接着玩</li>
+          <li>🔐 口令只存哈希，云端看不到原口令</li>
+          <li>🔄 存档有变化自动同步，每台设备每天 150 次封顶，超出后手动「上传」</li>
+          <li>📵 同一台设备每天最多注册 3 个账号</li>
+          <li>🏅 同一台设备每天只能有一个昵称上榜</li>
+          <li>📢 进入站点自动弹出更新公告，三个游戏的更新都汇总在这里</li>
+          <li>🐞 新增 Bug 修复日志：公告里能直接看到每次修了什么</li>
+          <li>🛠 修复输入口令时光标跳到开头（123456 输成 654321）、退出开发者模式后积分和升级归零</li>
+        </ul>
+      </div>
+      <div class="ng">
+        <div class="ng-h"><span class="ng-ico">🔘</span>解压点击器<em>V2</em><span class="ng-date">12-20</span></div>
+        <ul>
+          <li>🏆 全服排行榜：最多 50 条，榜一到榜三有专属称号</li>
+          <li>💰 榜前三每天可领一次积分奖</li>
+          <li>🎰 老虎机改成盈亏制：中奖涨门票、踩雷扣积分、连败两次门票减半</li>
+          <li>🧊 极限冰冰冰：30 秒挑战，1 点击 = 10 积分</li>
+          <li>🧿 液态玻璃界面与明暗双主题</li>
+        </ul>
+      </div>
+      <div class="ng">
+        <div class="ng-h"><span class="ng-ico">🐍</span>贪吃蛇<em>V2</em><span class="ng-date">12-20</span></div>
+        <ul>
+          <li>🏆 云端排行榜接入，成绩上传后实时可见</li>
+          <li>⚡ 多档速度等级，每级提速 25%</li>
+          <li>⏸️ 暂停 / 继续，随时歇一会儿</li>
+          <li>👆 手机上滑动控制方向</li>
+        </ul>
+      </div>
+      <div class="ng">
+        <div class="ng-h"><span class="ng-ico">2️⃣</span>2048<em>V2</em><span class="ng-date">12-20</span></div>
+        <ul>
+          <li>🏆 云端排行榜接入，最高分同步上榜</li>
+          <li>↩️ 撤销一步，手滑也能救回来</li>
+          <li>▶️ 继续上局，关掉页面进度还在</li>
+          <li>🎨 方块渐变配色与合并动效</li>
+          <li>👆 滑动或方向键都能玩</li>
+        </ul>
+      </div>
+      <div class="ng">
+        <div class="ng-h"><span class="ng-ico">🧩</span>小游乐场<em>V1</em><span class="ng-date">12-19</span></div>
+        <ul>
+          <li>🧩 一个入口切换三个小游戏</li>
+          <li>⚡ 标签懒加载，切到哪个才加载哪个</li>
+          <li>🌙 深浅色主题跟着游戏一起变</li>
+          <li>🪟 液态玻璃顶部栏与滑动选中块</li>
+        </ul>
+      </div>
+    </div>
+    <button class="news-close" id="newsClose">知道了</button>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -400,6 +509,31 @@
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () { movePill(false); });
   }
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('newsBtn'),
+      box = document.getElementById('news'),
+      close = document.getElementById('newsClose'),
+      num = document.getElementById('newsNum');
+  var total = document.querySelectorAll('#newsBody li').length;
+  if (num) num.textContent = total;
+  var KEY = 'pgNewsSeen_v1', VER = '2026-12-23';
+  var seen = '';
+  try { seen = localStorage.getItem(KEY) || ''; } catch (e) {}
+  if (btn) btn.classList.toggle('unread', seen !== VER);
+  /* 进站自动弹出一次：关掉后同一版本不再打扰 */
+  if (seen !== VER) { setTimeout(function () { if (box) box.classList.add('show'); }, 480); }
+  function hide() {
+    box.classList.remove('show');
+    try { localStorage.setItem(KEY, VER); } catch (e) {}
+    if (btn) btn.classList.remove('unread');
+  }
+  if (btn) btn.addEventListener('click', function () { box.classList.add('show'); });
+  if (close) close.addEventListener('click', hide);
+  if (box) box.addEventListener('click', function (e) { if (e.target === box) hide(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
 })();
 </script>
 </body>
