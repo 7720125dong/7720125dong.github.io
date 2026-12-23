@@ -180,6 +180,8 @@
   .ico-snake i:nth-child(2){background:#f8b878}
   .ico-snake i:nth-child(3){background:#e06a2b}
   .ico-g2048{font-size:16px;font-weight:900;color:#e8843c;letter-spacing:.5px}
+  .ico-chat{font-size:15px;line-height:1}
+  #f-chat{background:#0d1016}
 
   .tabs{
     position:relative;
@@ -300,13 +302,14 @@
   <div class="brandbar">
     <span class="b-logo"></span>
     <span class="b-title">小游乐场</span>
-    <span class="b-sub">三个小游戏</span>
+    <span class="b-sub">游戏与聊天室</span>
   </div>
   <nav class="tabs" id="tabs">
     <span class="pill" id="pill"></span>
     <button class="tab" data-k="tap">解压点击器</button>
     <button class="tab" data-k="snake">贪吃蛇</button>
     <button class="tab" data-k="g2048">2048</button>
+    <button class="tab" data-k="chat">聊天室</button>
   </nav>
   <button class="homeBtn" id="homeBtn" aria-label="返回首页">⌂</button>
 </header>
@@ -316,7 +319,7 @@
     <div class="hero">
       <div class="hero-kicker">RELAX AND PLAY</div>
       <div class="hero-title">解压放松小游戏</div>
-      <div class="hero-sub">三个小游戏，随手点开就能玩</div>
+      <div class="hero-sub">三个小游戏 + 一个聊天室，随手点开就能用</div>
       <div class="hero-rule"></div>
     </div>
     <div class="home-title">选一个模式</div>
@@ -335,18 +338,34 @@
       <span class="h-mid"><span class="h-name">2048</span><span class="h-desc">滑动合并，凑出 2048</span></span>
       <span class="h-arrow">›</span>
     </button>
-    <div class="home-foot">三个游戏各自记录成绩与积分<br>游戏里点左上角 ⌂ 回到这里</div>
+    <button class="hcard" data-k="chat">
+      <span class="h-ico ico-chat">💬</span>
+      <span class="h-mid"><span class="h-name">聊天室</span><span class="h-desc">和同学聊两句，离线回来看得到</span></span>
+      <span class="h-arrow">›</span>
+    </button>
+    <div class="home-foot">三个游戏各自记录成绩与积分<br>聊天室的昵称跟游戏里一致<br>游戏里点左上角 ⌂ 回到这里</div>
     <button class="news-btn" id="newsBtn"><span class="dot"></span>📢 更新公告 · 共 <b id="newsNum">0</b> 条</button>
   </div>
   <iframe id="f-tap"    title="解压点击器" data-src="https://7720125dong.github.io/button/"></iframe>
   <iframe id="f-snake"  title="贪吃蛇" data-src="https://7720125dong.github.io/snake/"></iframe>
   <iframe id="f-g2048"  title="2048" data-src="https://7720125dong.github.io/2048/"></iframe>
+  <iframe id="f-chat"   title="聊天室" data-src="https://7720125dong.github.io/games/chat.html"></iframe>
 </main>
 
 <div class="news" id="news">
   <div class="news-card">
     <div class="news-head"><b>📢 更新公告</b><span id="newsMeta">全部游戏 · 新的在上</span></div>
     <div class="news-body" id="newsBody">
+      <div class="ng">
+        <div class="ng-h"><span class="ng-ico">💬</span>聊天室<em>V1</em><span class="ng-date">12-23</span></div>
+        <ul>
+          <li>🆕 新增大厅聊天室：和同学实时聊天，公共房间大家都能看到</li>
+          <li>🗂 最近 50 条实时显示，更早的存进归档（最多 300 条），点「加载更早的消息」翻看</li>
+          <li>📴 不在线时别人发的消息不会丢，回来还能看到</li>
+          <li>🛡 同一人 3 秒一条防刷屏，单条最多 120 字</li>
+          <li>🌙 聊天室为暗色界面，切换过来整个大厅自动变暗</li>
+        </ul>
+      </div>
       <div class="ng">
         <div class="ng-h"><span class="ng-ico">🔘</span>解压点击器<em>V3.2</em><span class="ng-date">12-23</span></div>
         <ul>
@@ -406,7 +425,7 @@
 
 <script>
 (function () {
-  var keys = ['snake', 'g2048', 'tap'];
+  var keys = ['snake', 'g2048', 'tap', 'chat'];
   var frames = {}, hideTimers = {};
   var pill = document.getElementById('pill');
 
@@ -473,7 +492,7 @@
     });
 
     movePill(true);
-    document.body.classList.toggle('dark', !isHome && k === 'tap');
+    document.body.classList.toggle('dark', !isHome && (k === 'tap' || k === 'chat'));
 
     if (push) {
       var want = isHome ? (location.pathname + location.search) : ('#' + k);
