@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<meta name="description" content="小游乐场聊天室 · 和同学一起聊">
+<title>聊天室 · 小游乐场</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%236c5ce7'/><stop offset='1' stop-color='%23ffd166'/></linearGradient></defs><rect width='100' height='100' rx='24' fill='url(%23g)'/><path d='M26 34h48a8 8 0 018 8v18a8 8 0 01-8 8H46l-14 12V68h-6a8 8 0 01-8-8V42a8 8 0 018-8z' fill='%23fff'/></svg>">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(120% 80% at 12% -10%, rgba(108,92,231,.35) 0%, rgba(108,92,231,0) 55%),
+      radial-gradient(110% 70% at 92% 6%, rgba(255,209,102,.20) 0%, rgba(255,209,102,0) 50%),
+      linear-gradient(180deg,#141821 0%,#0d1016 60%,#0a0c11 100%);
+    color:#e8ecf4;
+    display:flex;flex-direction:column;height:100%;overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* ===== 顶栏 ===== */
+  header{
+    flex:none;position:relative;z-index:5;
+    padding:calc(10px + env(safe-area-inset-top)) 14px 11px;
+    display:flex;align-items:center;gap:9px;
+    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+    backdrop-filter:blur(20px) saturate(170%);
+    -webkit-backdrop-filter:blur(20px) saturate(170%);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    box-shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  .h-ico{width:26px;height:26px;border-radius:9px;flex:none;
+    background:linear-gradient(135deg,#7c6cf0,#ffd166);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 10px rgba(108,92,231,.4)}
+  .h-t{font-size:15px;font-weight:800;letter-spacing:.3px}
+  .h-s{font-size:10.5px;color:#8b93a5;margin-top:1px}
+  .h-right{margin-left:auto;display:flex;align-items:center;gap:7px}
+  .me{
+    display:flex;align-items:center;gap:6px;max-width:42vw;
+    padding:6px 10px;border-radius:12px;cursor:pointer;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+    font-size:12px;font-weight:700;color:#dfe5f1;
+  }
+  .me b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:24vw}
+  .dot{width:7px;height:7px;border-radius:50%;background:#48d17c;flex:none;box-shadow:0 0 8px #48d17c}
+  .dot.off{background:#ff6b6b;box-shadow:0 0 8px #ff6b6b}
+  .icob{
+    width:32px;height:32px;border-radius:11px;border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.07);color:#cfd6e4;font-size:14px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .icob:active{transform:scale(.94)}
+
+  /* ===== 消息区 ===== */
+  #list{
+    flex:1;overflow-y:auto;overscroll-behavior:contain;
+    padding:12px 12px 6px;display:flex;flex-direction:column;gap:9px;
+    scroll-behavior:smooth;
+  }
+  .sys{
+    align-self:center;font-size:11px;color:#8b93a5;background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);padding:5px 11px;border-radius:99px;margin:2px 0;
+  }
+  .row{display:flex;gap:7px;align-items:flex-end;max-width:100%}
+  .row.mine{flex-direction:row-reverse}
+  .av{
+    flex:none;width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:800;color:#0d1016;
+    background:linear-gradient(135deg,#ffd79a,#f2903f);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  .bub{
+    max-width:74vw;padding:8px 12px;border-radius:14px;
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.10);
+    box-shadow:0 4px 14px rgba(0,0,0,.25);
+    font-size:14px;line-height:1.55;word-break:break-word;white-space:pre-wrap;
+  }
+  .row.mine .bub{
+    background:linear-gradient(135deg,rgba(124,108,240,.95),rgba(96,128,255,.85));
+    border-color:rgba(255,255,255,.18);color:#fff;
+  }
+  .meta{font-size:10px;color:#7d8698;margin-bottom:3px;display:flex;gap:6px;align-items:center}
+  .row.mine .meta{justify-content:flex-end}
+  .meta span:first-child{font-weight:700;color:#a8b1c4}
+  .row.mine .meta span:first-child{color:#cdd5ea}
+
+  /* ===== 底部输入 ===== */
+  footer{
+    flex:none;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.09));
+    backdrop-filter:blur(18px) saturate(170%);
+    -webkit-backdrop-filter:blur(18px) saturate(170%);
+    border-top:1px solid rgba(255,255,255,.08);
+    display:flex;gap:8px;align-items:flex-end;
+  }
+  #inp{
+    flex:1;min-height:40px;max-height:110px;resize:none;
+    padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.4;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+    color:#eef2fa;outline:none;font-family:inherit;
+  }
+  #inp::placeholder{color:#7c8598}
+  #send{
+    flex:none;height:40px;padding:0 18px;border-radius:14px;border:0;cursor:pointer;
+    font-size:14px;font-weight:800;color:#0d1016;
+    background:linear-gradient(135deg,#ffd79a,#ffb347);
+    box-shadow:0 6px 18px rgba(255,170,60,.32),inset 0 1px 0 rgba(255,255,255,.6);
+    transition:transform .12s,opacity .2s;
+  }
+  #send:active{transform:scale(.95)}
+  #send:disabled{opacity:.45;cursor:not-allowed}
+
+  .tip{
+    position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);
+    background:rgba(20,24,33,.94);border:1px solid rgba(255,255,255,.14);
+    color:#eef2fa;font-size:12.5px;padding:9px 15px;border-radius:12px;
+    opacity:0;pointer-events:none;transition:.22s;z-index:20;max-width:80vw;text-align:center;
+    box-shadow:0 10px 28px rgba(0,0,0,.45);
+  }
+  .tip.on{opacity:1;transform:translate(-50%,0)}
+
+  /* 历史按钮 */
+  .hist{
+    align-self:center;margin:4px 0 2px;
+    font-size:11.5px;color:#a9b3c6;cursor:pointer;
+    background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.18);
+    padding:6px 13px;border-radius:99px;
+  }
+  .hist:active{transform:scale(.97)}
+  /* 昵称弹窗 */
+  #nickO{
+    position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;
+    background:rgba(6,8,12,.62);backdrop-filter:blur(4px);
+    padding:20px;
+  }
+  #nickO.show{display:flex}
+  .np{
+    width:100%;max-width:330px;border-radius:20px;padding:20px 18px 16px;
+    background:linear-gradient(180deg,rgba(32,38,50,.99),rgba(20,24,32,.99));
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 24px 60px rgba(0,0,0,.6);
+  }
+  .np h3{font-size:15px;margin-bottom:6px}
+  .np p{font-size:11.5px;color:#8b93a5;line-height:1.7;margin-bottom:13px}
+  .np input{
+    width:100%;padding:11px 13px;border-radius:12px;font-size:14px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+    color:#eef2fa;outline:none;font-family:inherit;margin-bottom:12px;
+  }
+  .np .act{display:flex;gap:9px}
+  .np button{flex:1;height:40px;border-radius:12px;border:0;font-size:13.5px;font-weight:800;cursor:pointer}
+  .np .no{background:rgba(255,255,255,.09);color:#cdd5e4;border:1px solid rgba(255,255,255,.12)}
+  .np .yes{background:linear-gradient(135deg,#7c6cf0,#5b7bff);color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div class="h-ico"></div>
+  <div>
+    <div class="h-t">聊天室</div>
+    <div class="h-s" id="sub">公共房间 · 大家都能看到</div>
+  </div>
+  <div class="h-right">
+    <div class="me" id="meBtn"><span class="dot" id="dot"></span><b id="meName">设置昵称</b></div>
+    <button class="icob" id="refBtn" title="刷新">⟳</button>
+  </div>
+</header>
+
+<div id="list">
+  <div class="sys">欢迎来到小游乐场聊天室 👋</div>
+  <div class="sys">昵称跟游戏里的一致，说话请友善，别发违规内容</div>
+</div>
+
+<footer>
+  <textarea id="inp" rows="1" maxlength="120" placeholder="说点什么…（最多 120 字）"></textarea>
+  <button id="send">发送</button>
+</footer>
+
+<div class="tip" id="tip"></div>
+
+<div id="nickO">
+  <div class="np">
+    <h3>你的昵称</h3>
+    <p>会显示在每条消息旁边，方便同学认人。<br>默认读取你在「解压点击器」里用的昵称。</p>
+    <input id="nickInp" maxlength="12" placeholder="2–12 个字">
+    <div class="act">
+      <button class="no" id="nickNo">取消</button>
+      <button class="yes" id="nickYes">就用这个</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ 云端存储（MantleDB，独立聊天命名空间） ============
+const DB = 'https://mantledb.sh/v2/xjh-chat-01/';
+const DB_KEY = '88f320c1b85b9dd2689c79da009986d8c7347af659daf0a81fcbc6ba2042969b';
+const LIVE_MAX = 50;      // 活跃队列：最近 50 条
+const ARCH_MAX = 300;     // 归档库：最多 300 条
+const POLL_MS = 5000;     // 轮询间隔（省 MantleDB 额度）
+const SEND_GAP = 3000;    // 同一人最少间隔 3 秒
+const NICK_KEY = 'tapChatNick_v1';
+const LAST_KEY = 'tapChatLast_v1';
+
+let liveMsgs = [];        // 当前展示的活跃消息
+let archMsgs = [];        // 已加载的历史
+let archLoaded = false;
+let nick = '';
+let busy = false;
+let lastSentAt = 0;
+let lastSig = '';
+let timer = null;
+let online = true;
+
+const $ = id => document.getElementById(id);
+const list = $('list'), inp = $('inp'), sendB = $('send'), tipEl = $('tip');
+
+function toast(t){ tipEl.textContent = t; tipEl.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(()=>tipEl.classList.remove('on'), 1900); }
+function setDot(ok){ online = ok; $('dot').classList.toggle('off', !ok); $('sub').textContent = ok ? '公共房间 · 大家都能看到' : '云端连不上，消息发不出去'; }
+
+async function dbGet(name){
+  const r = await fetch(DB + name, { headers: { 'X-Mantle-Key': DB_KEY }, cache: 'no-store' });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error('GET ' + r.status);
+  return await r.json();
+}
+async function dbPut(name, obj){
+  const r = await fetch(DB + name, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Mantle-Key': DB_KEY },
+    body: JSON.stringify(obj)
+  });
+  if (!r.ok) throw new Error('POST ' + r.status);
+  return await r.json();
+}
+
+// ============ 昵称 ============
+function guessNick(){
+  try { const a = JSON.parse(localStorage.getItem('tapAcct_v1') || 'null'); if (a && a.nick) return a.nick; } catch(e){}
+  try {
+    const d = JSON.parse(localStorage.getItem('sd_v3') || '{}');
+    if (d.playerName && d.playerName !== '匿名玩家') return d.playerName;
+  } catch(e){}
+  try { return localStorage.getItem(NICK_KEY) || ''; } catch(e){ return ''; }
+}
+function setNick(n){
+  nick = (n || '').slice(0, 12);
+  try { localStorage.setItem(NICK_KEY, nick); } catch(e){}
+  $('meName').textContent = nick || '设置昵称';
+}
+$('meBtn').onclick = () => { $('nickInp').value = nick; $('nickO').classList.add('show'); setTimeout(()=>$('nickInp').focus(), 60); };
+$('nickNo').onclick = () => $('nickO').classList.remove('show');
+$('nickYes').onclick = () => {
+  const v = ($('nickInp').value || '').trim();
+  if (v.length < 2) { toast('昵称至少 2 个字'); return; }
+  setNick(v);
+  $('nickO').classList.remove('show');
+  toast('昵称已保存');
+};
+
+// ============ 渲染 ============
+function esc(s){ return (s == null ? '' : String(s)); }
+function hhmm(t){
+  const d = new Date(t);
+  const p = n => (n < 10 ? '0' : '') + n;
+  return p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function rowOf(m){
+  const mine = m.n === nick;
+  const row = document.createElement('div');
+  row.className = 'row' + (mine ? ' mine' : '');
+
+  const av = document.createElement('div');
+  av.className = 'av';
+  av.textContent = (m.n || '?').slice(0, 1).toUpperCase();
+
+  const wrap = document.createElement('div');
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  const who = document.createElement('span');
+  who.textContent = mine ? '我' : m.n;
+  const tm = document.createElement('span');
+  tm.textContent = hhmm(m.t);
+  meta.appendChild(who); meta.appendChild(tm);
+
+  const bub = document.createElement('div');
+  bub.className = 'bub';
+  bub.textContent = m.m;   // 用 textContent，天然防注入
+
+  wrap.appendChild(meta); wrap.appendChild(bub);
+  row.appendChild(av); row.appendChild(wrap);
+  return row;
+}
+function nearBottom(){
+  return list.scrollHeight - list.scrollTop - list.clientHeight < 120;
+}
+function render(){
+  const keep = nearBottom();
+  const frag = document.createDocumentFragment();
+  if (archLoaded && archMsgs.length){
+    frag.appendChild(sysLine('—— 以下为更早的消息（最多 ' + ARCH_MAX + ' 条）——'));
+    archMsgs.forEach(m => frag.appendChild(rowOf(m)));
+    frag.appendChild(sysLine('—— 历史消息结束 ——'));
+    const hb = document.createElement('div');
+    hb.className = 'hist';
+    hb.textContent = '收起历史消息';
+    hb.onclick = () => { archLoaded = false; render(); };
+    frag.appendChild(hb);
+  } else {
+    const hb = document.createElement('div');
+    hb.className = 'hist';
+    hb.textContent = '📜 加载更早的消息';
+    hb.onclick = loadArchive;
+    frag.appendChild(hb);
+  }
+  if (liveMsgs.length){
+    liveMsgs.forEach(m => frag.appendChild(rowOf(m)));
+  } else {
+    frag.appendChild(sysLine('还没有人说话，你来说第一句吧'));
+  }
+  list.innerHTML = '';
+  list.appendChild(frag);
+  if (keep) list.scrollTop = list.scrollHeight;
+}
+function sysLine(t){
+  const d = document.createElement('div');
+  d.className = 'sys';
+  d.textContent = t;
+  return d;
+}
+
+// ============ 拉取 ============
+async function pull(silent){
+  try {
+    const live = await dbGet('live');
+    setDot(true);
+    const msgs = (live && Array.isArray(live.msgs)) ? live.msgs : [];
+    const sig = JSON.stringify(msgs);
+    if (sig !== lastSig){
+      lastSig = sig;
+      liveMsgs = msgs;
+      render();
+    }
+  } catch (e) {
+    setDot(false);
+    if (!silent) toast('云端暂时连不上');
+  }
+}
+
+async function loadArchive(){
+  if (archLoaded) return;
+  toast('加载历史消息…');
+  try {
+    const a = await dbGet('archive');
+    archMsgs = (a && Array.isArray(a.msgs)) ? a.msgs : [];
+    archLoaded = true;
+    if (!archMsgs.length) toast('还没有更早的消息');
+    render();
+  } catch (e) {
+    toast('历史消息加载失败，云端连不上');
+  }
+}
+
+// ============ 发送 ============
+async function send(){
+  const text = (inp.value || '').replace(/\r/g, '').trim();
+  if (busy) return;
+  if (!nick) { toast('先设置一个昵称'); $('nickO').classList.add('show'); return; }
+  if (!text) { toast('先说点什么吧'); return; }
+  if (text.length > 120) { toast('消息太长，最多 120 字'); return; }
+  const now = Date.now();
+  if (now - lastSentAt < SEND_GAP) {
+    toast('慢一点，' + Math.ceil((SEND_GAP - (now - lastSentAt)) / 1000) + ' 秒后再发');
+    return;
+  }
+
+  busy = true; sendB.disabled = true;
+  const msg = { n: nick, m: text, t: now };
+  try {
+    // 1) 读活跃队列
+    const live = await dbGet('live');
+    let arr = (live && Array.isArray(live.msgs)) ? live.msgs.slice() : [];
+    arr.push(msg);
+
+    // 2) 超出 50 条的部分挪进归档，归档最多 300 条
+    let overflow = [];
+    if (arr.length > LIVE_MAX){
+      overflow = arr.slice(0, arr.length - LIVE_MAX);
+      arr = arr.slice(arr.length - LIVE_MAX);
+    }
+    if (overflow.length){
+      let arch = [];
+      try {
+        const a = await dbGet('archive');
+        arch = (a && Array.isArray(a.msgs)) ? a.msgs.slice() : [];
+      } catch (e) {}
+      arch = arch.concat(overflow);
+      if (arch.length > ARCH_MAX) arch = arch.slice(arch.length - ARCH_MAX);
+      await dbPut('archive', { msgs: arch });
+      if (archLoaded) archMsgs = arch;
+    }
+
+    // 3) 写回活跃队列
+    await dbPut('live', { msgs: arr });
+
+    liveMsgs = arr;
+    lastSig = JSON.stringify(arr);
+    lastSentAt = now;
+    try { localStorage.setItem(LAST_KEY, String(now)); } catch(e){}
+    inp.value = '';
+    autoGrow();
+    setDot(true);
+    render();
+    list.scrollTop = list.scrollHeight;
+  } catch (e) {
+    setDot(false);
+    toast('发送失败，云端连不上，稍后再试');
+  } finally {
+    busy = false; sendB.disabled = false;
+  }
+}
+
+// ============ 输入框 ============
+function autoGrow(){ inp.style.height = 'auto'; inp.style.height = Math.min(110, inp.scrollHeight) + 'px'; }
+inp.addEventListener('input', autoGrow);
+inp.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); }
+});
+sendB.onclick = send;
+$('refBtn').onclick = () => { pull(false); toast('已刷新'); };
+
+// ============ 轮询：只在页面可见时跑，省额度 ============
+function startPoll(){ stopPoll(); timer = setInterval(() => { if (document.visibilityState === 'visible') pull(true); }, POLL_MS); }
+function stopPoll(){ if (timer) { clearInterval(timer); timer = null; } }
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') { pull(true); startPoll(); }
+  else stopPoll();
+});
+
+// ============ 启动 ============
+(function init(){
+  const saved = guessNick();
+  if (saved) setNick(saved);
+  else $('nickO').classList.add('show');
+  try { lastSentAt = Number(localStorage.getItem(LAST_KEY) || 0) || 0; } catch(e){}
+  pull(true).then(() => { list.scrollTop = list.scrollHeight; });
+  startPoll();
+  autoGrow();
+})();
+</script>
+</body>
+</html>
