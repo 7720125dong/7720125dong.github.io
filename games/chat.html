@@ -194,24 +194,29 @@
 </div>
 
 <script>
-// ============ 云端存储（MantleDB，独立聊天命名空间） ============
-const DB = 'https://mantledb.sh/v2/xjh-chat-01/';
-const DB_KEY = '88f320c1b85b9dd2689c79da009986d8c7347af659daf0a81fcbc6ba2042969b';
-const LIVE_MAX = 50;      // 活跃队列：最近 50 条
-const ARCH_MAX = 300;     // 归档库：最多 300 条
-const POLL_MS = 5000;     // 轮询间隔（省 MantleDB 额度）
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ============ 云端存储（Supabase · 免费额度大、支持实时推送） ============
+const SB_URL = 'https://dslqpzieiwnhfjoibsex.supabase.co';
+const SB_KEY = 'sb_publishable_nVMbGDOn_Xz2IDwvI5VWRw_WooAJGsP';
+const TB = SB_URL + '/rest/v1/chat';
+const LIVE_MAX = 50;      // 首屏/常驻条数
+const ARCH_MAX = 300;     // 历史最多再加载多少条
 const SEND_GAP = 3000;    // 同一人最少间隔 3 秒
+const RT_POLL = 60000;    // 实时连上时的兜底轮询
+const OFF_POLL = 7000;    // 实时掉线时的轮询间隔
 const NICK_KEY = 'tapChatNick_v1';
 const LAST_KEY = 'tapChatLast_v1';
+const CACHE_KEY = 'sbChatCache_v1';
 
-let liveMsgs = [];        // 当前展示的活跃消息
-let archMsgs = [];        // 已加载的历史
+let liveMsgs = [];        // 最近消息（旧 → 新）
+let archMsgs = [];        // 已加载的更早消息
 let archLoaded = false;
 let nick = '';
 let busy = false;
 let lastSentAt = 0;
-let lastSig = '';
 let timer = null;
+let rt = null, rtOk = false;
 let online = true;
 
 const $ = id => document.getElementById(id);
@@ -220,20 +225,47 @@ const list = $('list'), inp = $('inp'), sendB = $('send'), tipEl = $('tip');
 function toast(t){ tipEl.textContent = t; tipEl.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(()=>tipEl.classList.remove('on'), 1900); }
 function setDot(ok){ online = ok; $('dot').classList.toggle('off', !ok); $('sub').textContent = ok ? '公共房间 · 大家都能看到' : '云端连不上，消息发不出去'; }
 
-async function dbGet(name){
-  const r = await fetch(DB + name, { headers: { 'X-Mantle-Key': DB_KEY }, cache: 'no-store' });
-  if (r.status === 404) return null;
-  if (!r.ok) throw new Error('GET ' + r.status);
-  return await r.json();
+// ---------- 数据层 ----------
+function sbHeaders(extra){
+  return Object.assign({
+    'apikey': SB_KEY,
+    'Authorization': 'Bearer ' + SB_KEY,
+    'Content-Type': 'application/json'
+  }, extra || {});
 }
-async function dbPut(name, obj){
-  const r = await fetch(DB + name, {
+function mapRow(r){ return { id: r.id, n: r.nickname, m: r.msg, t: Date.parse(r.created_at) }; }
+function isoOf(m){ return new Date(m.t).toISOString(); }
+
+// 取最近 N 条（可选：只取某时间点之前的）
+async function sbSelect(limit, beforeIso){
+  let u = TB + '?select=id,nickname,msg,created_at&order=created_at.desc&limit=' + limit;
+  if (beforeIso) u += '&created_at=lt.' + encodeURIComponent(beforeIso);
+  const r = await fetch(u, { headers: sbHeaders(), cache: 'no-store' });
+  if (!r.ok) throw new Error('GET ' + r.status);
+  const rows = await r.json();
+  return rows.map(mapRow).reverse();
+}
+// 发一条消息，返回落库后的行
+async function sbInsert(n, m){
+  const r = await fetch(TB, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Mantle-Key': DB_KEY },
-    body: JSON.stringify(obj)
+    headers: sbHeaders({ 'Prefer': 'return=representation' }),
+    body: JSON.stringify({ nickname: n, msg: m })
   });
   if (!r.ok) throw new Error('POST ' + r.status);
-  return await r.json();
+  const rows = await r.json();
+  return rows[0] ? mapRow(rows[0]) : null;
+}
+
+// ---------- 本机缓存（秒开 + 断网也能看） ----------
+function saveCache(){
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify(liveMsgs.slice(-LIVE_MAX))); } catch(e){}
+}
+function readCache(){
+  try {
+    const a = JSON.parse(localStorage.getItem(CACHE_KEY) || '[]');
+    return Array.isArray(a) ? a.filter(x => x && x.m && x.id) : [];
+  } catch(e){ return []; }
 }
 
 // ============ 昵称 ============
@@ -334,14 +366,12 @@ function sysLine(t){
 // ============ 拉取 ============
 async function pull(silent){
   try {
-    const live = await dbGet('live');
+    const rows = await sbSelect(LIVE_MAX);
     setDot(true);
-    const msgs = (live && Array.isArray(live.msgs)) ? live.msgs : [];
-    const sig = JSON.stringify(msgs);
-    if (sig !== lastSig){
-      lastSig = sig;
-      liveMsgs = msgs;
+    if (JSON.stringify(rows) !== JSON.stringify(liveMsgs)){
+      liveMsgs = rows;
       render();
+      saveCache();
     }
   } catch (e) {
     setDot(false);
@@ -351,12 +381,19 @@ async function pull(silent){
 
 async function loadArchive(){
   if (archLoaded) return;
+  const oldest = archMsgs[0] || liveMsgs[0];
+  if (!oldest){ toast('还没有更早的消息'); archLoaded = true; return; }
   toast('加载历史消息…');
   try {
-    const a = await dbGet('archive');
-    archMsgs = (a && Array.isArray(a.msgs)) ? a.msgs : [];
-    archLoaded = true;
-    if (!archMsgs.length) toast('还没有更早的消息');
+    const rows = await sbSelect(50, isoOf(oldest));
+    if (!rows.length){
+      archLoaded = true;
+      toast('没有更早的消息了');
+    } else {
+      archMsgs = rows.concat(archMsgs).slice(-ARCH_MAX);
+      archLoaded = true;
+      toast('已加载 ' + rows.length + ' 条更早的消息');
+    }
     render();
   } catch (e) {
     toast('历史消息加载失败，云端连不上');
@@ -377,42 +414,19 @@ async function send(){
   }
 
   busy = true; sendB.disabled = true;
-  const msg = { n: nick, m: text, t: now };
   try {
-    // 1) 读活跃队列
-    const live = await dbGet('live');
-    let arr = (live && Array.isArray(live.msgs)) ? live.msgs.slice() : [];
-    arr.push(msg);
-
-    // 2) 超出 50 条的部分挪进归档，归档最多 300 条
-    let overflow = [];
-    if (arr.length > LIVE_MAX){
-      overflow = arr.slice(0, arr.length - LIVE_MAX);
-      arr = arr.slice(arr.length - LIVE_MAX);
+    const m = await sbInsert(nick, text);
+    if (m && !liveMsgs.some(x => x && x.id === m.id)){
+      liveMsgs.push(m);
+      if (liveMsgs.length > LIVE_MAX) liveMsgs = liveMsgs.slice(-LIVE_MAX);
     }
-    if (overflow.length){
-      let arch = [];
-      try {
-        const a = await dbGet('archive');
-        arch = (a && Array.isArray(a.msgs)) ? a.msgs.slice() : [];
-      } catch (e) {}
-      arch = arch.concat(overflow);
-      if (arch.length > ARCH_MAX) arch = arch.slice(arch.length - ARCH_MAX);
-      await dbPut('archive', { msgs: arch });
-      if (archLoaded) archMsgs = arch;
-    }
-
-    // 3) 写回活跃队列
-    await dbPut('live', { msgs: arr });
-
-    liveMsgs = arr;
-    lastSig = JSON.stringify(arr);
     lastSentAt = now;
     try { localStorage.setItem(LAST_KEY, String(now)); } catch(e){}
     inp.value = '';
     autoGrow();
     setDot(true);
     render();
+    saveCache();
     list.scrollTop = list.scrollHeight;
   } catch (e) {
     setDot(false);
@@ -431,8 +445,61 @@ inp.addEventListener('keydown', e => {
 sendB.onclick = send;
 $('refBtn').onclick = () => { pull(false); toast('已刷新'); };
 
-// ============ 轮询：只在页面可见时跑，省额度 ============
-function startPoll(){ stopPoll(); timer = setInterval(() => { if (document.visibilityState === 'visible') pull(true); }, POLL_MS); }
+// ============ 实时推送（Supabase Realtime）+ 兜底轮询 ============
+function onIncoming(row){
+  const m = mapRow(row);
+  if (!m || !m.m) return;
+  if (liveMsgs.some(x => x && x.id === m.id)) return;
+  const stick = nearBottom();
+  liveMsgs.push(m);
+  if (liveMsgs.length > LIVE_MAX) liveMsgs = liveMsgs.slice(-LIVE_MAX);
+  render();
+  saveCache();
+  if (stick) list.scrollTop = list.scrollHeight;
+}
+
+function startRealtime(){
+  if (!window.supabase || !window.supabase.createClient) return;
+  try {
+    rt = window.supabase.createClient(SB_URL, SB_KEY);
+    rt.channel('chat-room-' + Math.random().toString(36).slice(2, 7))
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat' },
+          p => { try { onIncoming(p.new); } catch(e){} })
+      .subscribe(st => {
+        const ok = (st === 'SUBSCRIBED');
+        if (ok !== rtOk){ rtOk = ok; startPoll(); }
+      });
+  } catch (e) {
+    console.warn('Realtime 初始化失败，改用轮询', e);
+    rtOk = false;
+    startPoll();
+  }
+}
+
+// 有 SDK 就加载，加载不到就纯轮询，功能不中断
+function ensureSdk(cb){
+  if (window.supabase && window.supabase.createClient) return cb();
+  const urls = [
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+    'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'
+  ];
+  (function next(i){
+    if (i >= urls.length) return;
+    const s = document.createElement('script');
+    s.src = urls[i];
+    s.async = true;
+    s.onload = function(){ if (window.supabase && window.supabase.createClient) cb(); else next(i + 1); };
+    s.onerror = function(){ next(i + 1); };
+    document.head.appendChild(s);
+  })(0);
+}
+
+function startPoll(){
+  stopPoll();
+  timer = setInterval(() => {
+    if (document.visibilityState === 'visible' && !busy) pull(true);
+  }, rtOk ? RT_POLL : OFF_POLL);
+}
 function stopPoll(){ if (timer) { clearInterval(timer); timer = null; } }
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') { pull(true); startPoll(); }
@@ -445,7 +512,16 @@ document.addEventListener('visibilitychange', () => {
   if (saved) setNick(saved);
   else $('nickO').classList.add('show');
   try { lastSentAt = Number(localStorage.getItem(LAST_KEY) || 0) || 0; } catch(e){}
+
+  const cached = readCache();
+  if (cached.length){
+    liveMsgs = cached;
+    render();
+    list.scrollTop = list.scrollHeight;
+  }
+
   pull(true).then(() => { list.scrollTop = list.scrollHeight; });
+  ensureSdk(startRealtime);
   startPoll();
   autoGrow();
 })();
