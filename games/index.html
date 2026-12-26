@@ -579,5 +579,15 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
 })();
 </script>
+<script>/* 告诉内嵌的游戏：这是本站大厅，放行 */
+(function(){
+  var target='https://7720125dong.github.io';
+  function ping(){
+    var fs=document.querySelectorAll('iframe');
+    for(var i=0;i<fs.length;i++){ try{ fs[i].contentWindow.postMessage({type:'games:embed-ok'},target); }catch(e){} }
+  }
+  window.addEventListener('load',function(){ping();setTimeout(ping,800);setTimeout(ping,2500);setTimeout(ping,5000)});
+  document.addEventListener('click',function(){setTimeout(ping,600)});
+})();</script>
 </body>
 </html>
