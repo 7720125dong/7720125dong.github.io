@@ -1,33 +1,35 @@
 Custom License for the "Relaxing Mini-Games" Series
-DL-LOCAL-1.0 (Version 2 - Strengthened)
+DL-LOCAL-1.1 (Version 3 - Brand Identity Edition)
 Copyright holder: 7720125dong (the "Author")
-Main site: https://7720125dong.github.io/games/
-Scope: all source code, pages, text, artwork, audio and documents in this repository and its subdirectories (the "Work")
+Scope: all source code, pages, text, artwork, audio and documents in this repository and its subdirectories, plus all logo assets under assets/logo/ (the "Work")
 
 [Please read]
 This is NOT a standard open-source license such as MIT / Apache / GPL. It is a custom license:
 you MAY read it, learn from it, and modify it freely for your own local, offline play,
-but you may NOT freeload on the Author's online services, remove the Author's attribution, or use it commercially.
+but you may NOT freeload on the Author's online services, remove the Author's attribution, use it commercially, or take the Author's logo.
 If you need a "do anything" MIT-style grant, do not use this Work.
 
 Section 1  Definitions / 一、定义
-1.1 "Work": the web games published by the Author in this repository, including all source code, styles, scripts, text, images, audio, announcements and this license text.
+1.1 "Work": the web games published by the Author in this repository, including all source code, styles, scripts, text, images, audio, announcements and this license text, plus all logo assets under assets/logo/.
 1.2 "Derivative Work": any result created from the Work by copying, modifying, translating, splitting, merging or repackaging it.
 1.3 "Online Services": server-side capabilities built and operated by the Author, including but not limited to leaderboard submission endpoints, chat-room endpoints, cloud-save endpoints, account systems, and their databases, keys and quotas.
 1.4 "Commercial Use": any use aimed at direct or indirect economic benefit, including sale, paid download, membership or advertising monetization, bundling with goods or services, commercial promotion, and internal commercial deployment.
 1.5 "Attribution Information": the Author's name, project name, repository address, this license text, and in-page source notices such as "项目迭代历程 / 更新公告".
+1.6 "Brand Identity": the Author's dn logo in all forms and derivatives, including the mark itself (a green abstract d-shape on the left plus a dark rounded trapezoid on the right), every bitmap file (logo-master.png, logo-512.png, logo-192.png, favicon-16.png, favicon-32.png, favicon.ico, logo-black-512.png, logo-white-512.png), the color scheme (#39A794 / #313E43 and related values), the usage guidelines (assets/logo/BRAND.md), and the project name, icons and page-level visual identity built around it.
+1.7 "Logo Guidelines": all rules on structure, color, clear space, minimum size, permitted and prohibited uses set out in assets/logo/BRAND.md.
 
 Section 2  Grant / 二、授权（你可以做的事）
 2.1 Download, copy and install the Work, and run or play it on your own devices.
 2.2 Modify the Work for personal study, research or entertainment, and run the resulting Derivative Work locally.
 2.3 Read and quote the Work's code for learning purposes with source credit.
 2.4 Share the Work (including modified versions) with others on a non-commercial basis, provided ALL conditions in Section 3 are met in full.
+2.5 This grant does NOT cover the Brand Identity. Permitted use of the Brand Identity is governed solely by Section 10, and nothing in Section 2 may be read as a grant of rights in the Brand Identity.
 
 Section 3  Conditions / 三、条件（分享或发布时必须同时满足）
 3.1 Keep attribution. Do not delete, obscure or alter any Attribution Information listed in 1.5. A modified version must prominently state "modified from the Relaxing Mini-Games series by 7720125dong".
 3.2 Bring your own backend. Any online feature such as leaderboards, chat rooms or cloud saves must run on servers and databases that you build and operate yourself, with your own endpoint addresses and keys.
 3.3 Disconnect from the Author's services. You must remove or replace every endpoint address, key and call in the Work that points at the Author's Online Services. You must not request, consume, proxy, mirror, relay, batch-submit to, script-simulate against, or otherwise bypass the Author's Online Services in any way.
-3.4 No impersonation. Do not publish Derivative Works in the Author's name or in any way that is likely to make others believe they are officially released by the Author, including identical or similar names, icons, page style or repository description.
+3.4 No impersonation. Do not publish Derivative Works in the Author's name or in any way that is likely to make others believe they are officially released by the Author, including identical or similar names, logos, icons, favicons, page style or repository description. A Derivative Work must use its own name and icon and must comply with Section 10.
 3.5 Ship this license. Any distribution must include this license text unchanged; do not delete or replace it.
 3.6 No sublicensing. Do not license the Work or a Derivative Work under any other license, or present it as your own original work.
 3.7 Lawful use only. Do not use the Work for anything unlawful, infringing, or harmful to network security.
@@ -37,16 +39,16 @@ Section 4  Prohibitions / 四、明确禁止
 4.2 Uploading the Work in whole or in substantial part to app stores, mini-program platforms, software download sites, resource aggregators, paid communities, or file-sharing funnel pages for distribution or monetization is prohibited.
 4.3 Distributing the Work after deleting this license, or claiming that deleting the license removes its obligations, is prohibited.
 4.4 Circumventing, cracking, bypassing or assisting others to bypass the technical protection measures in the Work is prohibited. This includes, without limitation, forging request origins, forging or stealing signing keys, replaying requests, batch score farming, and attacking or stress-testing the Author's servers. Such conduct is both a breach of this license and an infringement of the Author's lawful rights.
-4.5 Using the Work's name or the Author's name for fraud, traffic diversion, account selling or false advertising is prohibited.
+4.5 Using the Work's name, the Author's name or the Brand Identity for fraud, traffic diversion, account selling or false advertising is prohibited.
 
 Section 5  Breach and Termination / 五、违约与终止
-5.1 If you breach any term of this license, all rights granted to you terminate automatically, without further notice.
-5.2 After termination you must immediately stop using the Work and delete all copies of the Work and Derivative Works. For anything already published, you must take it down, delete it and stop distribution within 7 days of the Author's request.
+5.1 If you breach any term of this license (including Section 10), all rights granted to you terminate automatically, without further notice.
+5.2 After termination you must immediately stop using the Work and delete all copies of the Work and Derivative Works. For anything already published, you must take it down, delete it and stop distribution within 7 days of the Author's request; where the Brand Identity is involved, you must also delete and destroy all posters, icons, packaging and promotional material that carry it.
 5.3 The Author may demand cessation of the infringement, elimination of effects and compensation for losses, and reserves the right to file platform complaints, send takedown notices and pursue legal remedies.
 5.4 A breaching party may be regranted this license after fully curing the breach and obtaining the Author's written confirmation.
 
 Section 6  Reservation of Rights / 六、权利保留
-6.1 This license grants only the rights expressly listed in Section 2. All other rights, including reproduction, distribution, communication through information networks, adaptation, compilation, authorship and integrity of the Work, are reserved by the Author.
+6.1 This license grants only the rights expressly listed in Section 2. All other rights, including reproduction, distribution, communication through information networks, adaptation, compilation, authorship and integrity of the Work, are reserved by the Author. All rights in the Brand Identity remain with the Author at all times and are not granted to anyone by this license.
 6.2 The Author may release new versions under new license terms; already distributed versions are not retroactively revoked, but new versions are governed by the new terms.
 6.3 The Author may modify, suspend or shut down the Online Services at any time without liability for consequences to users.
 
@@ -63,7 +65,22 @@ Section 8  Miscellaneous / 八、其他
 8.5 By downloading, copying, running, modifying or distributing the Work, you are deemed to have read, understood and accepted this license in full.
 
 Section 9  Contact and Licensing Requests / 九、联系与授权申请
-For commercial licensing, bulk licensing or any permission beyond Section 2, open an Issue on the platform hosting this repository (GitHub: 7720125dong) or contact the Author, stating the scenario, scope and term. Use is permitted only after written approval.
+For commercial licensing, bulk licensing, Brand Identity licensing or any permission beyond Section 2, open an Issue on the platform hosting this repository (GitHub: 7720125dong) or contact the Author, stating the scenario, scope and term. Use is permitted only after written approval.
+
+Section 10  Brand Identity (LOGO) - Special Terms / 十、品牌标识特别条款
+10.1 Ownership. Copyright, trademark-related interests and all other rights in the Brand Identity belong entirely to the Author. They arise upon creation, require no registration, and are unaffected by whether this repository is public.
+10.2 Outside the grant. The rights granted in Section 2 do not include the Brand Identity. No one may claim any right to copy, modify, adapt, translate, compile, redistribute or use the Brand Identity as a trademark on the ground that "the Work is freely modifiable" or "the code is open".
+10.3 The only permitted reference. To truthfully credit the source (e.g. "modified from the Relaxing Mini-Games series by 7720125dong"), you may mention the project name in descriptive text. Where the original logo genuinely needs to be shown, it may only be quoted as-is - uncropped, uncolored, without effects - with a clear statement that the Author owns it, and never in a way that suggests the Derivative Work was released by the Author.
+10.4 Prohibited. You must not:
+(a) copy or download any file under assets/logo/ (including favicons) for use in your own projects, sites, apps, account avatars, watermarks, packaging or promotional material;
+(b) alter the structure, proportion, curvature or color of the Brand Identity, including turning the right-hand rounded trapezoid into a triangle, arrow, letter n, dot or any other shape, or splitting, rotating, stretching, outlining, shadowing or gradient-filling the two modules;
+(c) trace, redraw, AI-generate or otherwise imitate a logo identical or similar to the Brand Identity, or combine it with text or graphics into a new logo;
+(d) use the Brand Identity or a similar mark for trademark registration, domain names, trade names, shop names, account names, software names or any source-identifying purpose;
+(e) use the Brand Identity in any scenario prohibited by Section 4, or for any Commercial Use;
+(f) redistribute, resell or package the logo assets for others, or publish any derivative logo file as if it were official.
+10.5 Bitmap limitation. This repository provides bitmap logo files only, with no vector source. No one may claim to hold the vector source, the copyright or any official authorization, and no one may pass off AI-upscaled, sharpened or re-traced files as the master or the official version.
+10.6 Guidelines. assets/logo/BRAND.md is the companion usage guideline for the Brand Identity and has the same effect as this Section. Where the two conflict, this Section prevails.
+10.7 Consequences. Unauthorized use of the Brand Identity, in addition to Section 5, entitles the Author to demand immediate cessation, takedown of the relevant content and destruction of all material carrying the logo; if refused, the Author may file platform complaints and pursue legal remedies.
 
 Appendix A  How to legally have a leaderboard / 附录 A 如何"合法"地拥有一个排行榜
 A.1 Create a score table in your own Supabase or other backend (suggested fields: game_type, nickname, score, created_at).
@@ -71,4 +88,11 @@ A.2 Write your own submission endpoint and allow only requests originating from 
 A.3 Replace every endpoint address and key in the Work that points at the Author's service with your own.
 A.4 Never call, proxy or cache the Author's endpoints from your pages, and never share or resell the Author's keys.
 
+Appendix B  How to legally have your own logo / 附录 B 如何"合法"地做一个自己的标志
+B.1 Do not reshape or recolor the Author's logo. That is not "remixing", it is infringement.
+B.2 Need a logo? Draw your own, or use assets that are explicitly licensed for commercial use.
+B.3 Want to keep a "modified from the Author's work" note? Put it in text; do not use the Author's logo as your own icon.
+B.4 If your logo accidentally looks similar to the Author's, change it proactively, and stop using it immediately upon notice from the Author.
+
 (This English version corresponds to the Chinese LICENSE. In case of ambiguity, the Chinese version prevails.)
+(Changes from Version 2: added Sections 1.6, 1.7, 2.5, Section 10 and Appendix B; added Brand Identity provisions to Sections 3.4, 4.5, 5.1, 5.2 and 6.1.)
